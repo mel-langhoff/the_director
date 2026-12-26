@@ -1,0 +1,12 @@
+[project]
+name = "the-director"
+version = "0.1.0"
+description = "Offline conversational artistic assistant for Understudy"
+requires-python = ">=3.12"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+
+[tool.ruff]
+line-length = 88
