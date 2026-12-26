@@ -1,4 +1,5 @@
-from dataclasses import dataclass
+import json
+from dataclasses import dataclass, asdict
 
 
 VALID_ACTIONS = {
@@ -37,3 +38,17 @@ class EditingCommand:
 
         if not self.objective.strip():
             raise ValueError("Objective cannot be empty")
+        
+    def to_dict(self):
+        return asdict(self)
+
+    @classmethod
+    def from_json(cls, raw_json: str):
+        data = json.loads(raw_json)
+
+        return cls(
+            action=data["action"],
+            region=data["region"],
+            objective=data["objective"],
+            requires_approval=True
+        )
